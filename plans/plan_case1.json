@@ -1,0 +1,610 @@
+{
+  "seller": {
+    "cname": "常州瑞泰机械制造有限责任公司",
+    "nsrid": "913204110729518745",
+    "addressInfo": "江苏省常州市新北区贾秀街张云路22号",
+    "phoneNum": "0519-88874309",
+    "bank": "中国建设银行常州市新北区支行",
+    "bankAccount": "41489032225758"
+  },
+  "customers_init": [
+    {
+      "classify": "1",
+      "cname": "常州大洋机械制造有限责任公司",
+      "nsrid": "913204045714431838",
+      "sname": "常州大洋",
+      "addressInfo": "江苏省常州市钟楼区王淑路58号",
+      "ctelephone": "051989872084",
+      "bank": "中国建设银行常州市钟楼区支行",
+      "bankAccount": "41693117405008",
+      "email": ""
+    },
+    {
+      "classify": "1",
+      "cname": "常州承浩机械制造有限责任公司",
+      "nsrid": "913204021319457038",
+      "sname": "常州承浩",
+      "addressInfo": "江苏省常州市天宁区欧阳路68号",
+      "ctelephone": "051979315825",
+      "bank": "中国建设银行常州市天宁区支行",
+      "bankAccount": "41162906727201",
+      "email": ""
+    },
+    {
+      "classify": "1",
+      "cname": "常州霖优机械制造有限责任公司",
+      "nsrid": "913204115096360964",
+      "sname": "常州霖优",
+      "addressInfo": "江苏省常州市新北区赵凯路02号",
+      "ctelephone": "051981763781",
+      "bank": "中国银行常州市新北区支行",
+      "bankAccount": "41828362827502",
+      "email": ""
+    },
+    {
+      "classify": "1",
+      "cname": "无锡满仓粮食股份有限公司",
+      "nsrid": "913202031537900674",
+      "sname": "无锡满仓",
+      "addressInfo": "江苏省无锡市南长区韩康路23号",
+      "ctelephone": "051064291724",
+      "bank": "交通银行无锡市南长区支行",
+      "bankAccount": "41248902609474",
+      "email": ""
+    },
+    {
+      "classify": "1",
+      "cname": "常州千兴电子有限责任公司",
+      "nsrid": "913204113160456907",
+      "sname": "常州千兴",
+      "addressInfo": "江苏省常州市新北区李智街李红路24号",
+      "ctelephone": "051942421221",
+      "bank": "中国建设银行常州市新北区支行",
+      "bankAccount": "41859923693932",
+      "email": ""
+    },
+    {
+      "classify": "1",
+      "cname": "淮安州储金属制品有限责任公司",
+      "nsrid": "913208022989538295",
+      "sname": "淮安州储",
+      "addressInfo": "江苏省淮安市清河区张民街郭君路16号",
+      "ctelephone": "051729037466",
+      "bank": "中国建设银行淮安市清河区支行",
+      "bankAccount": "41473711695374",
+      "email": ""
+    },
+    {
+      "classify": "2",
+      "cname": "山东林明机械制造有限责任公司",
+      "nsrid": "913703036413805978",
+      "sname": "山东林明",
+      "addressInfo": "山东省淄博市张店区于会路59号",
+      "ctelephone": "053340019711",
+      "bank": "交通银行淄博市张店区支行",
+      "bankAccount": "41590081813038",
+      "email": ""
+    },
+    {
+      "classify": "2",
+      "cname": "临沂全祥机械制造有限责任公司",
+      "nsrid": "913713129556422385",
+      "sname": "临沂全祥",
+      "addressInfo": "山东省临沂市河东区邵素路34号",
+      "ctelephone": "053968147995",
+      "bank": "中国建设银行临沂市河东区支行",
+      "bankAccount": "41751073885520",
+      "email": ""
+    }
+  ],
+  "goods_init": [
+    {
+      "typeName": "4",
+      "name": "齿轮",
+      "tax_keyword": "齿轮",
+      "tax_short": "齿轮",
+      "isbenefit": "0",
+      "isZeroRated": "0",
+      "isincludetax": "0",
+      "unit": "个",
+      "scode": "",
+      "taxradio": "0.13",
+      "price": 1200.0,
+      "specification": ""
+    },
+    {
+      "typeName": "4",
+      "name": "滑动轴承",
+      "tax_keyword": "滑动轴承",
+      "tax_short": "滑动轴承",
+      "isbenefit": "0",
+      "isZeroRated": "0",
+      "isincludetax": "0",
+      "unit": "个",
+      "scode": "",
+      "taxradio": "0.13",
+      "price": 3000.0,
+      "specification": ""
+    },
+    {
+      "typeName": "4",
+      "name": "气体压缩机",
+      "tax_keyword": "气体压缩机",
+      "tax_short": "气体压缩机",
+      "isbenefit": "0",
+      "isZeroRated": "0",
+      "isincludetax": "0",
+      "unit": "台",
+      "scode": "",
+      "taxradio": "0.13",
+      "price": 12000.0,
+      "specification": ""
+    },
+    {
+      "typeName": "4",
+      "name": "电力自动化仪表",
+      "tax_keyword": "电力自动化仪表及系统",
+      "tax_short": "电力自动化仪表及系统",
+      "isbenefit": "0",
+      "isZeroRated": "0",
+      "isincludetax": "0",
+      "unit": "台",
+      "scode": "",
+      "taxradio": "0.13",
+      "price": 60000.0,
+      "specification": ""
+    },
+    {
+      "typeName": "4",
+      "name": "安装费",
+      "tax_keyword": "安装服务",
+      "tax_short": "安装服务",
+      "isbenefit": "0",
+      "isZeroRated": "0",
+      "isincludetax": "0",
+      "unit": "次",
+      "scode": "",
+      "taxradio": "0.09",
+      "price": 30000.0,
+      "specification": ""
+    },
+    {
+      "typeName": "4",
+      "name": "运输费",
+      "tax_keyword": "国内道路货物运输服务",
+      "tax_short": "国内道路货物运输服务",
+      "isbenefit": "0",
+      "isZeroRated": "0",
+      "isincludetax": "0",
+      "unit": "次",
+      "scode": "",
+      "taxradio": "0.09",
+      "price": 40000.0,
+      "specification": ""
+    },
+    {
+      "typeName": "7",
+      "name": "运输服务",
+      "tax_keyword": "国内道路货物运输服务",
+      "tax_short": "物流辅助服务",
+      "isbenefit": "0",
+      "isZeroRated": "0",
+      "isincludetax": "0",
+      "unit": "次",
+      "scode": "",
+      "taxradio": "0.09",
+      "price": 40000.0,
+      "specification": ""
+    },
+    {
+      "typeName": "10",
+      "name": "房租",
+      "tax_keyword": "不动产经营租赁",
+      "tax_short": "不动产经营租赁",
+      "isbenefit": "0",
+      "isZeroRated": "0",
+      "isincludetax": "0",
+      "unit": "月",
+      "scode": "",
+      "taxradio": "0.05",
+      "price": 100000.0,
+      "specification": ""
+    }
+  ],
+  "operations": [
+    {
+      "op": "blue_invoice",
+      "date": "2026-06-02",
+      "invoiceMold": 0,
+      "specificBus": "-1",
+      "minus": "-1",
+      "cezsFlag": "0",
+      "ceType": -1,
+      "kpzrrFlag": "0",
+      "buyer": {
+        "cname": "常州大洋机械制造有限责任公司",
+        "nsrid": "913204045714431838",
+        "addressInfo": "江苏省常州市钟楼区王淑路58号",
+        "purPhoneNum": "051989872084",
+        "purBankName": "中国建设银行常州市钟楼区支行",
+        "bankAccount": "41693117405008"
+      },
+      "transactor": "刘玉颖",
+      "note1": "",
+      "items": [
+        {
+          "name": "齿轮",
+          "tax_short_name": "齿轮",
+          "specification": "",
+          "unit": "个",
+          "quantity": 150,
+          "unit_price_no_tax": 1200.0,
+          "amount_no_tax": 180000.0,
+          "tax_rate_int": 13,
+          "tax_amount": 23400.0,
+          "discount_rate_pct": 0,
+          "is_zero_tax": false
+        }
+      ],
+      "freight_info": [],
+      "lease_info": null
+    },
+    {
+      "op": "blue_invoice",
+      "date": "2026-06-02",
+      "invoiceMold": 0,
+      "specificBus": "-1",
+      "minus": "-1",
+      "cezsFlag": "0",
+      "ceType": -1,
+      "kpzrrFlag": "0",
+      "buyer": {
+        "cname": "常州承浩机械制造有限责任公司",
+        "nsrid": "913204021319457038",
+        "addressInfo": "江苏省常州市天宁区欧阳路68号",
+        "purPhoneNum": "051979315825",
+        "purBankName": "中国建设银行常州市天宁区支行",
+        "bankAccount": "41162906727201"
+      },
+      "transactor": "刘玉颖",
+      "note1": "运输货物为电力自动化仪表",
+      "items": [
+        {
+          "name": "电力自动化仪表",
+          "tax_short_name": "电力自动化仪表及系统",
+          "specification": "",
+          "unit": "台",
+          "quantity": 10,
+          "unit_price_no_tax": 60300.0,
+          "amount_no_tax": 603000.0,
+          "tax_rate_int": 13,
+          "tax_amount": 78390.0,
+          "discount_rate_pct": 0,
+          "is_zero_tax": false
+        }
+      ],
+      "freight_info": [],
+      "lease_info": null
+    },
+    {
+      "op": "blue_invoice",
+      "date": "2026-06-05",
+      "invoiceMold": 0,
+      "specificBus": "-1",
+      "minus": "-1",
+      "cezsFlag": "0",
+      "ceType": -1,
+      "kpzrrFlag": "0",
+      "buyer": {
+        "cname": "常州霖优机械制造有限责任公司",
+        "nsrid": "913204115096360964",
+        "addressInfo": "江苏省常州市新北区赵凯路02号",
+        "purPhoneNum": "051981763781",
+        "purBankName": "中国银行常州市新北区支行",
+        "bankAccount": "41828362827502"
+      },
+      "transactor": "刘玉颖",
+      "note1": "",
+      "items": [
+        {
+          "name": "滑动轴承",
+          "tax_short_name": "滑动轴承",
+          "specification": "",
+          "unit": "个",
+          "quantity": 29,
+          "unit_price_no_tax": 3000.0,
+          "amount_no_tax": 87000.0,
+          "tax_rate_int": 13,
+          "tax_amount": 11310.0,
+          "discount_rate_pct": 0,
+          "is_zero_tax": false
+        }
+      ],
+      "freight_info": [],
+      "lease_info": null
+    },
+    {
+      "op": "blue_invoice",
+      "date": "2026-06-05",
+      "invoiceMold": 0,
+      "specificBus": "-1",
+      "minus": "-1",
+      "cezsFlag": "0",
+      "ceType": -1,
+      "kpzrrFlag": "0",
+      "buyer": {
+        "cname": "山东林明机械制造有限责任公司",
+        "nsrid": "913703036413805978",
+        "addressInfo": "山东省淄博市张店区于会路59号",
+        "purPhoneNum": "053340019711",
+        "purBankName": "交通银行淄博市张店区支行",
+        "bankAccount": "41590081813038"
+      },
+      "transactor": "刘玉颖",
+      "note1": "建筑项目名称为气体压缩机",
+      "items": [
+        {
+          "name": "气体压缩机",
+          "tax_short_name": "气体压缩机",
+          "specification": "",
+          "unit": "台",
+          "quantity": 20,
+          "unit_price_no_tax": 12000.0,
+          "amount_no_tax": 240000.0,
+          "tax_rate_int": 13,
+          "tax_amount": 31200.0,
+          "discount_rate_pct": 0,
+          "is_zero_tax": false
+        },
+        {
+          "name": "安装费",
+          "tax_short_name": "安装服务",
+          "specification": "",
+          "unit": "次",
+          "quantity": 1,
+          "unit_price_no_tax": 30000.0,
+          "amount_no_tax": 30000.0,
+          "tax_rate_int": 13,
+          "tax_amount": 3900.0,
+          "discount_rate_pct": 0,
+          "is_zero_tax": false
+        }
+      ],
+      "freight_info": [],
+      "lease_info": null
+    },
+    {
+      "op": "blue_invoice",
+      "date": "2026-06-16",
+      "invoiceMold": 0,
+      "specificBus": "1",
+      "minus": "-1",
+      "cezsFlag": "0",
+      "ceType": -1,
+      "kpzrrFlag": "0",
+      "buyer": {
+        "cname": "无锡满仓粮食股份有限公司",
+        "nsrid": "913202031537900674",
+        "addressInfo": "江苏省无锡市南长区韩康路23号",
+        "purPhoneNum": "051064291724",
+        "purBankName": "交通银行无锡市南长区支行",
+        "bankAccount": "41248902609474"
+      },
+      "transactor": "刘玉颖",
+      "note1": "运送货物为大米",
+      "items": [
+        {
+          "name": "运输服务",
+          "tax_short_name": "国内道路货物运输服务",
+          "specification": "",
+          "unit": "次",
+          "quantity": 1,
+          "unit_price_no_tax": 40000.0,
+          "amount_no_tax": 40000.0,
+          "tax_rate_int": 9,
+          "tax_amount": 3600.0,
+          "discount_rate_pct": 0,
+          "is_zero_tax": false
+        }
+      ],
+      "freight_info": [
+        {
+          "goodsName": "大米",
+          "transportType": "公路运输",
+          "transportCode": "苏D37757",
+          "placeOfDispatch": "无锡市梁溪区",
+          "destination": "无锡市滨湖区"
+        }
+      ],
+      "lease_info": null
+    },
+    {
+      "op": "blue_invoice",
+      "date": "2026-06-20",
+      "invoiceMold": 0,
+      "specificBus": "-1",
+      "minus": "-1",
+      "cezsFlag": "0",
+      "ceType": -1,
+      "kpzrrFlag": "0",
+      "buyer": {
+        "cname": "淮安州储金属制品有限责任公司",
+        "nsrid": "913208022989538295",
+        "addressInfo": "江苏省淮安市清河区张民街郭君路16号",
+        "purPhoneNum": "051729037466",
+        "purBankName": "中国建设银行淮安市清河区支行",
+        "bankAccount": "41473711695374"
+      },
+      "transactor": "刘玉颖",
+      "note1": "商业折扣1%",
+      "items": [
+        {
+          "name": "齿轮",
+          "tax_short_name": "齿轮",
+          "specification": "",
+          "unit": "个",
+          "quantity": 100,
+          "unit_price_no_tax": 1200.0,
+          "amount_no_tax": 120000.0,
+          "tax_rate_int": 13,
+          "tax_amount": 15600.0,
+          "discount_rate_pct": 1,
+          "is_zero_tax": false
+        }
+      ],
+      "freight_info": [],
+      "lease_info": null
+    },
+    {
+      "op": "blue_invoice",
+      "date": "2026-06-28",
+      "invoiceMold": 0,
+      "specificBus": "4",
+      "minus": "-1",
+      "cezsFlag": "0",
+      "ceType": -1,
+      "kpzrrFlag": "0",
+      "buyer": {
+        "cname": "常州千兴电子有限责任公司",
+        "nsrid": "913204113160456907",
+        "addressInfo": "江苏省常州市新北区李智街李红路24号",
+        "purPhoneNum": "051942421221",
+        "purBankName": "中国建设银行常州市新北区支行",
+        "bankAccount": "41859923693932"
+      },
+      "transactor": "宋力吕",
+      "note1": "产权证号常国土房产证第0098号，租赁起止2026-06-28至2026-09-27",
+      "items": [
+        {
+          "name": "房租",
+          "tax_short_name": "不动产经营租赁",
+          "specification": "",
+          "unit": "月",
+          "quantity": 3,
+          "unit_price_no_tax": 100000.0,
+          "amount_no_tax": 300000.0,
+          "tax_rate_int": 5,
+          "tax_amount": 15000.0,
+          "discount_rate_pct": 0,
+          "is_zero_tax": false
+        }
+      ],
+      "freight_info": [],
+      "lease_info": {
+        "city": "",
+        "address": "江苏省常州市新北区贾秀街张云路22号",
+        "fromAndToTheLeaseDate": "2026-06-28 - 2026-09-27",
+        "crossCityFlg": "0",
+        "realEstateCertificateNumber": "常国土房产证第0098号",
+        "areaUnit": "平方米"
+      }
+    },
+    {
+      "op": "blue_invoice",
+      "date": "2026-06-29",
+      "invoiceMold": 1,
+      "specificBus": "-1",
+      "minus": "-1",
+      "cezsFlag": "0",
+      "ceType": -1,
+      "kpzrrFlag": "1",
+      "buyer": {
+        "cname": "刘平",
+        "nsrid": "",
+        "addressInfo": "",
+        "purPhoneNum": "",
+        "purBankName": "",
+        "bankAccount": ""
+      },
+      "transactor": "刘玉颖",
+      "note1": "",
+      "items": [
+        {
+          "name": "滑动轴承",
+          "tax_short_name": "滑动轴承",
+          "specification": "",
+          "unit": "个",
+          "quantity": 1,
+          "unit_price_no_tax": 3000.0,
+          "amount_no_tax": 3000.0,
+          "tax_rate_int": 13,
+          "tax_amount": 390.0,
+          "discount_rate_pct": 0,
+          "is_zero_tax": false
+        }
+      ],
+      "freight_info": [],
+      "lease_info": null
+    },
+    {
+      "op": "red_invoice",
+      "date": "2026-06-30",
+      "target_buyer_cname": "常州大洋机械制造有限责任公司",
+      "target_blue_date": "2026-06-02",
+      "cause": "1",
+      "return_items": []
+    },
+    {
+      "op": "red_invoice",
+      "date": "2026-06-30",
+      "target_buyer_cname": "常州霖优机械制造有限责任公司",
+      "target_blue_date": "2026-06-05",
+      "cause": "2",
+      "return_items": [
+        {
+          "name": "滑动轴承",
+          "return_qty": 10
+        }
+      ]
+    },
+    {
+      "op": "update_customer",
+      "classify": "1",
+      "cname": "常州大洋机械制造有限责任公司",
+      "nsrid": "913204045714431838",
+      "sname": "常州大洋",
+      "addressInfo": "江苏省常州市钟楼区王淑路56号",
+      "ctelephone": "051989872084",
+      "bank": "中国建设银行常州市钟楼区支行",
+      "bankAccount": "41693117405008",
+      "email": ""
+    },
+    {
+      "op": "blue_invoice",
+      "date": "2026-06-30",
+      "invoiceMold": 0,
+      "specificBus": "-1",
+      "minus": "-1",
+      "cezsFlag": "0",
+      "ceType": -1,
+      "kpzrrFlag": "0",
+      "buyer": {
+        "cname": "常州大洋机械制造有限责任公司",
+        "nsrid": "913204045714431838",
+        "addressInfo": "江苏省常州市钟楼区王淑路56号",
+        "purPhoneNum": "051989872084",
+        "purBankName": "中国建设银行常州市钟楼区支行",
+        "bankAccount": "41693117405008"
+      },
+      "transactor": "刘玉颖",
+      "note1": "",
+      "items": [
+        {
+          "name": "齿轮",
+          "tax_short_name": "齿轮",
+          "specification": "",
+          "unit": "个",
+          "quantity": 150,
+          "unit_price_no_tax": 1200.0,
+          "amount_no_tax": 180000.0,
+          "tax_rate_int": 13,
+          "tax_amount": 23400.0,
+          "discount_rate_pct": 0,
+          "is_zero_tax": false
+        }
+      ],
+      "freight_info": [],
+      "lease_info": null
+    }
+  ]
+}

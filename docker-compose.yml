@@ -1,0 +1,9 @@
+services:
+  caidao-web:
+    build: .
+    container_name: caidao8-tax-auto
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "8098:8098"

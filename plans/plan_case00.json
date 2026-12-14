@@ -1,0 +1,146 @@
+{
+  "seller": {
+    "cname": "杭州小闲趣筷子生产有限公司",
+    "nsrid": "913344092710511288",
+    "addressInfo": "杭州市余杭区余杭街道通济路105号",
+    "phoneNum": "0571-80162918",
+    "bank": "中国农业银行杭州闻堰支行",
+    "bankAccount": "19172101790311739"
+  },
+  "customers_init": [
+    {"classify": "1", "cname": "杭州永辉超市", "nsrid": "913340283MA5013119", "sname": "永辉超市", "addressInfo": "杭州市余杭区良渚街道金家渡路5号", "ctelephone": "0571-88467547", "bank": "杭州银行余杭支行", "bankAccount": "3301041600119435", "email": ""},
+    {"classify": "1", "cname": "浙江飞鸣科技有限公司", "nsrid": "913308734225604395", "sname": "浙江飞鸣", "addressInfo": "杭州市西湖区教工路87号", "ctelephone": "0571-88035299", "bank": "中国农业银行杭州市西湖支行", "bankAccount": "1202004588035472", "email": ""},
+    {"classify": "1", "cname": "浙江好客餐饮管理有限公司", "nsrid": "91330106MA27YKY899", "sname": "浙江好客", "addressInfo": "杭州市西湖区古墩路413号155室", "ctelephone": "0571-81022890", "bank": "招行杭州分行营业部", "bankAccount": "571909890610404", "email": ""},
+    {"classify": "1", "cname": "浙江康威食品制造厂", "nsrid": "913301095835625731", "sname": "浙江康威", "addressInfo": "杭州市下城区密渡桥路360号", "ctelephone": "0571-88053523", "bank": "中国农业银行杭州市下城区支行", "bankAccount": "65531201658453", "email": ""},
+    {"classify": "1", "cname": "温州万合大酒店", "nsrid": "91330334222520786E", "sname": "温州万合", "addressInfo": "温州市瓯海区娄桥街道中汇路536号", "ctelephone": "0577-86265818", "bank": "中国农业银行温州南塘分理处", "bankAccount": "192166034040001784", "email": ""},
+    {"classify": "1", "cname": "杭州鸣翠实业有限公司", "nsrid": "913320200574814549", "sname": "杭州鸣翠", "addressInfo": "杭州市江干区杭海路256号", "ctelephone": "0571-89032929", "bank": "杭州银行江城支行", "bankAccount": "12028303840238449", "email": ""},
+    {"classify": "1", "cname": "杭州博旭广告有限公司", "nsrid": "913301066739596549", "sname": "杭州博旭", "addressInfo": "杭州市转塘科技经济区块6号", "ctelephone": "0571-86202089", "bank": "招商银行杭州高新支行", "bankAccount": "571904793610709", "email": ""},
+    {"classify": "1", "cname": "杭州云凯酒店", "nsrid": "913305203984564717", "sname": "杭州云凯", "addressInfo": "杭州市滨江区西兴街道楚天路208号", "ctelephone": "0571-88260975", "bank": "中国农业银行滨江支行", "bankAccount": "12029301083848", "email": ""},
+    {"classify": "1", "cname": "杭州博贺原料有限公司", "nsrid": "913301627695802660", "sname": "杭州博贺", "addressInfo": "杭州市文三路300号1幢501室", "ctelephone": "0571-82270165", "bank": "中国工商银行杭州市文三路支行", "bankAccount": "23459800450898798", "email": ""},
+    {"classify": "1", "cname": "杭州佳鑫商场", "nsrid": "913308100540145256", "sname": "杭州佳鑫", "addressInfo": "杭州市江干区中山路5号", "ctelephone": "0571-84638003", "bank": "中国农业银行中山路支行", "bankAccount": "83640050382874", "email": ""},
+    {"classify": "1", "cname": "杭州郎腾翻译服务有限公司", "nsrid": "913320073964355939", "sname": "杭州郎腾", "addressInfo": "杭州市西湖区灵隐街道18号", "ctelephone": "0571-80655519", "bank": "上海浦东发展银行杭州和睦支行", "bankAccount": "95222827475039401", "email": ""}
+  ],
+  "goods_init": [
+    {"typeName": "4", "name": "木制一次性筷子", "tax_keyword": "木竹制品", "tax_short": "木竹制品", "isbenefit": "0", "isZeroRated": "0", "isincludetax": "0", "unit": "箱", "scode": "", "taxradio": "0.13", "price": 260.0, "specification": ""},
+    {"typeName": "4", "name": "竹制一次性筷子", "tax_keyword": "木竹制品", "tax_short": "木竹制品", "isbenefit": "0", "isZeroRated": "0", "isincludetax": "0", "unit": "箱", "scode": "", "taxradio": "0.13", "price": 220.0, "specification": ""},
+    {"typeName": "4", "name": "不锈钢筷子", "tax_keyword": "金属制餐具", "tax_short": "日用金属制品", "isbenefit": "0", "isZeroRated": "0", "isincludetax": "0", "unit": "箱", "scode": "", "taxradio": "0.13", "price": 205.0, "specification": ""},
+    {"typeName": "4", "name": "塑料筷子", "tax_keyword": "塑料制品", "tax_short": "塑料制品", "isbenefit": "0", "isZeroRated": "0", "isincludetax": "0", "unit": "箱", "scode": "", "taxradio": "0.13", "price": 180.0, "specification": ""},
+    {"typeName": "4", "name": "描金工艺木筷子", "tax_keyword": "木竹制品", "tax_short": "木竹制品", "isbenefit": "0", "isZeroRated": "0", "isincludetax": "0", "unit": "双", "scode": "", "taxradio": "0.13", "price": 1620.0, "specification": ""},
+    {"typeName": "4", "name": "描花工艺竹筷子", "tax_keyword": "木竹制品", "tax_short": "木竹制品", "isbenefit": "0", "isZeroRated": "0", "isincludetax": "0", "unit": "双", "scode": "", "taxradio": "0.13", "price": 1050.0, "specification": ""},
+    {"typeName": "10", "name": "自建仓库", "tax_keyword": "厂房、仓库及辅助用房", "tax_short": "不动产", "isbenefit": "0", "isZeroRated": "0", "isincludetax": "0", "unit": "幢", "scode": "", "taxradio": "0.05", "price": 428571.43, "specification": "180平方米"},
+    {"typeName": "10", "name": "围墙广告位租赁", "tax_keyword": "不动产经营租赁", "tax_short": "不动产经营租赁", "isbenefit": "0", "isZeroRated": "0", "isincludetax": "0", "unit": "月", "scode": "", "taxradio": "0.09", "price": 36697.25, "specification": ""},
+    {"typeName": "6", "name": "受托加工费", "tax_keyword": "加工劳务", "tax_short": "加工修理修配劳务", "isbenefit": "0", "isZeroRated": "0", "isincludetax": "0", "unit": "批", "scode": "", "taxradio": "0.13", "price": 23274.34, "specification": ""}
+  ],
+  "operations": [
+    {
+      "op": "blue_invoice", "date": "2026-06-01", "invoiceMold": 0, "specificBus": "-1", "minus": "-1", "cezsFlag": "0", "ceType": -1, "taxFlag": "0", "kpzrrFlag": "0",
+      "buyer": {"cname": "杭州永辉超市", "nsrid": "913340283MA5013119", "addressInfo": "杭州市余杭区良渚街道金家渡路5号", "purPhoneNum": "0571-88467547", "purBankName": "杭州银行余杭支行", "bankAccount": "3301041600119435"},
+      "transactor": "", "note1": "",
+      "items": [
+        {"name": "木制一次性筷子", "tax_short_name": "木竹制品", "specification": "", "unit": "箱", "quantity": 100, "unit_price_no_tax": 260.0, "amount_no_tax": 26000.0, "tax_rate_int": 13, "tax_amount": 3380.0, "discount_rate_pct": 0, "is_zero_tax": false},
+        {"name": "竹制一次性筷子", "tax_short_name": "木竹制品", "specification": "", "unit": "箱", "quantity": 100, "unit_price_no_tax": 220.0, "amount_no_tax": 22000.0, "tax_rate_int": 13, "tax_amount": 2860.0, "discount_rate_pct": 0, "is_zero_tax": false},
+        {"name": "不锈钢筷子", "tax_short_name": "日用金属制品", "specification": "", "unit": "箱", "quantity": 50, "unit_price_no_tax": 205.0, "amount_no_tax": 10250.0, "tax_rate_int": 13, "tax_amount": 1332.5, "discount_rate_pct": 0, "is_zero_tax": false},
+        {"name": "塑料筷子", "tax_short_name": "塑料制品", "specification": "", "unit": "箱", "quantity": 80, "unit_price_no_tax": 180.0, "amount_no_tax": 14400.0, "tax_rate_int": 13, "tax_amount": 1872.0, "discount_rate_pct": 0, "is_zero_tax": false}
+      ]
+    },
+    {
+      "op": "blue_invoice", "date": "2026-06-02", "invoiceMold": 0, "specificBus": "-1", "minus": "-1", "cezsFlag": "0", "ceType": -1, "taxFlag": "0", "kpzrrFlag": "0",
+      "buyer": {"cname": "浙江飞鸣科技有限公司", "nsrid": "913308734225604395", "addressInfo": "杭州市西湖区教工路87号", "purPhoneNum": "0571-88035299", "purBankName": "中国农业银行杭州市西湖支行", "bankAccount": "1202004588035472"},
+      "transactor": "", "note1": "",
+      "items": [
+        {"name": "描金工艺木筷子", "tax_short_name": "木竹制品", "specification": "", "unit": "双", "quantity": 18, "unit_price_no_tax": 1620.0, "amount_no_tax": 29160.0, "tax_rate_int": 13, "tax_amount": 3790.8, "discount_rate_pct": 0, "is_zero_tax": false},
+        {"name": "描花工艺竹筷子", "tax_short_name": "木竹制品", "specification": "", "unit": "双", "quantity": 16, "unit_price_no_tax": 1050.0, "amount_no_tax": 16800.0, "tax_rate_int": 13, "tax_amount": 2184.0, "discount_rate_pct": 0, "is_zero_tax": false}
+      ]
+    },
+    {
+      "op": "blue_invoice", "date": "2026-06-05", "invoiceMold": 0, "specificBus": "-1", "minus": "-1", "cezsFlag": "0", "ceType": -1, "taxFlag": "0", "kpzrrFlag": "0",
+      "buyer": {"cname": "浙江好客餐饮管理有限公司", "nsrid": "91330106MA27YKY899", "addressInfo": "杭州市西湖区古墩路413号155室", "purPhoneNum": "0571-81022890", "purBankName": "招行杭州分行营业部", "bankAccount": "571909890610404"},
+      "transactor": "", "note1": "",
+      "items": [
+        {"name": "竹制一次性筷子", "tax_short_name": "木竹制品", "specification": "", "unit": "箱", "quantity": 200, "unit_price_no_tax": 220.0, "amount_no_tax": 44000.0, "tax_rate_int": 13, "tax_amount": 5720.0, "discount_rate_pct": 0, "is_zero_tax": false}
+      ]
+    },
+    {
+      "op": "blue_invoice", "date": "2026-06-07", "invoiceMold": 1, "specificBus": "2", "minus": "-1", "cezsFlag": "0", "ceType": -1, "taxFlag": "0", "kpzrrFlag": "0",
+      "buyer": {"cname": "浙江康威食品制造厂", "nsrid": "913301095835625731", "addressInfo": "杭州市下城区密渡桥路360号", "purPhoneNum": "0571-88053523", "purBankName": "中国农业银行杭州市下城区支行", "bankAccount": "65531201658453"},
+      "transactor": "", "note1": "",
+      "items": [
+        {"name": "自建仓库", "tax_short_name": "不动产", "specification": "180平方米", "unit": "幢", "quantity": 1, "unit_price_no_tax": 428571.43, "amount_no_tax": 428571.43, "tax_rate_int": 5, "tax_amount": 21428.57, "discount_rate_pct": 0, "is_zero_tax": false}
+      ],
+      "sales_info": {
+        "filingNumber": "", "city": "", "address": "浙江省宁波市奉化区岳林街道天峰路26号",
+        "crossCityFlg": "1", "projectNumber": "", "approvedTaxablePrice": "",
+        "transactionAmountIncludingTax": "450000.00", "realEstateCertificateNumber": "", "areaUnit": "平方米"
+      }
+    },
+    {
+      "op": "blue_invoice", "date": "2026-06-08", "invoiceMold": 0, "specificBus": "-1", "minus": "-1", "cezsFlag": "0", "ceType": -1, "taxFlag": "0", "kpzrrFlag": "0",
+      "buyer": {"cname": "温州万合大酒店", "nsrid": "91330334222520786E", "addressInfo": "温州市瓯海区娄桥街道中汇路536号", "purPhoneNum": "0577-86265818", "purBankName": "中国农业银行温州南塘分理处", "bankAccount": "192166034040001784"},
+      "transactor": "", "note1": "",
+      "items": [
+        {"name": "不锈钢筷子", "tax_short_name": "日用金属制品", "specification": "", "unit": "箱", "quantity": 100, "unit_price_no_tax": 205.0, "amount_no_tax": 20500.0, "tax_rate_int": 13, "tax_amount": 2665.0, "discount_rate_pct": 5, "is_zero_tax": false},
+        {"name": "塑料筷子", "tax_short_name": "塑料制品", "specification": "", "unit": "箱", "quantity": 50, "unit_price_no_tax": 180.0, "amount_no_tax": 9000.0, "tax_rate_int": 13, "tax_amount": 1170.0, "discount_rate_pct": 5, "is_zero_tax": false}
+      ]
+    },
+    {
+      "op": "blue_invoice", "date": "2026-06-11", "invoiceMold": 0, "specificBus": "-1", "minus": "-1", "cezsFlag": "0", "ceType": -1, "taxFlag": "0", "kpzrrFlag": "0",
+      "buyer": {"cname": "杭州鸣翠实业有限公司", "nsrid": "913320200574814549", "addressInfo": "杭州市江干区杭海路256号", "purPhoneNum": "0571-89032929", "purBankName": "杭州银行江城支行", "bankAccount": "12028303840238449"},
+      "transactor": "", "note1": "",
+      "items": [
+        {"name": "描花工艺竹筷子", "tax_short_name": "木竹制品", "specification": "", "unit": "双", "quantity": 50, "unit_price_no_tax": 1050.0, "amount_no_tax": 52500.0, "tax_rate_int": 13, "tax_amount": 6825.0, "discount_rate_pct": 0, "is_zero_tax": false}
+      ]
+    },
+    {
+      "op": "blue_invoice", "date": "2026-06-15", "invoiceMold": 1, "specificBus": "4", "minus": "-1", "cezsFlag": "0", "ceType": -1, "taxFlag": "0", "kpzrrFlag": "0",
+      "buyer": {"cname": "杭州博旭广告有限公司", "nsrid": "913301066739596549", "addressInfo": "杭州市转塘科技经济区块6号", "purPhoneNum": "0571-86202089", "purBankName": "招商银行杭州高新支行", "bankAccount": "571904793610709"},
+      "transactor": "", "note1": "",
+      "items": [
+        {"name": "围墙广告位租赁", "tax_short_name": "不动产经营租赁", "specification": "", "unit": "月", "quantity": 1, "unit_price_no_tax": 36697.25, "amount_no_tax": 36697.25, "tax_rate_int": 9, "tax_amount": 3302.75, "discount_rate_pct": 0, "is_zero_tax": false}
+      ],
+      "lease_info": {
+        "city": "", "address": "杭州市余杭区南苑街道迎宾路280号",
+        "fromAndToTheLeaseDate": "2026-06-15 - 2026-07-14",
+        "crossCityFlg": "0", "realEstateCertificateNumber": "HZ2024562203", "areaUnit": "平方米"
+      }
+    },
+    {
+      "op": "blue_invoice", "date": "2026-06-19", "invoiceMold": 0, "specificBus": "-1", "minus": "-1", "cezsFlag": "0", "ceType": -1, "taxFlag": "0", "kpzrrFlag": "0",
+      "buyer": {"cname": "杭州云凯酒店", "nsrid": "913305203984564717", "addressInfo": "杭州市滨江区西兴街道楚天路208号", "purPhoneNum": "0571-88260975", "purBankName": "中国农业银行滨江支行", "bankAccount": "12029301083848"},
+      "transactor": "", "note1": "",
+      "items": [
+        {"name": "描金工艺木筷子", "tax_short_name": "木竹制品", "specification": "", "unit": "双", "quantity": 50, "unit_price_no_tax": 1620.0, "amount_no_tax": 81000.0, "tax_rate_int": 13, "tax_amount": 10530.0, "discount_rate_pct": 0, "is_zero_tax": false},
+        {"name": "描花工艺竹筷子", "tax_short_name": "木竹制品", "specification": "", "unit": "双", "quantity": 50, "unit_price_no_tax": 1050.0, "amount_no_tax": 52500.0, "tax_rate_int": 13, "tax_amount": 6825.0, "discount_rate_pct": 0, "is_zero_tax": false},
+        {"name": "木制一次性筷子", "tax_short_name": "木竹制品", "specification": "", "unit": "箱", "quantity": 100, "unit_price_no_tax": 260.0, "amount_no_tax": 26000.0, "tax_rate_int": 13, "tax_amount": 3380.0, "discount_rate_pct": 0, "is_zero_tax": false},
+        {"name": "竹制一次性筷子", "tax_short_name": "木竹制品", "specification": "", "unit": "箱", "quantity": 120, "unit_price_no_tax": 220.0, "amount_no_tax": 26400.0, "tax_rate_int": 13, "tax_amount": 3432.0, "discount_rate_pct": 0, "is_zero_tax": false}
+      ]
+    },
+    {
+      "op": "blue_invoice", "date": "2026-06-23", "invoiceMold": 1, "specificBus": "-1", "minus": "-1", "cezsFlag": "0", "ceType": -1, "taxFlag": "0", "kpzrrFlag": "0",
+      "buyer": {"cname": "杭州博贺原料有限公司", "nsrid": "913301627695802660", "addressInfo": "杭州市文三路300号1幢501室", "purPhoneNum": "0571-82270165", "purBankName": "中国工商银行杭州市文三路支行", "bankAccount": "23459800450898798"},
+      "transactor": "", "note1": "",
+      "items": [
+        {"name": "受托加工费", "tax_short_name": "加工修理修配劳务", "specification": "", "unit": "批", "quantity": 1, "unit_price_no_tax": 23274.34, "amount_no_tax": 23274.34, "tax_rate_int": 13, "tax_amount": 3025.66, "discount_rate_pct": 0, "is_zero_tax": false}
+      ]
+    },
+    {
+      "op": "blue_invoice", "date": "2026-06-24", "invoiceMold": 1, "specificBus": "-1", "minus": "-1", "cezsFlag": "0", "ceType": -1, "taxFlag": "0", "kpzrrFlag": "0",
+      "buyer": {"cname": "杭州佳鑫商场", "nsrid": "913308100540145256", "addressInfo": "杭州市江干区中山路5号", "purPhoneNum": "0571-84638003", "purBankName": "中国农业银行中山路支行", "bankAccount": "83640050382874"},
+      "transactor": "", "note1": "",
+      "items": [
+        {"name": "木制一次性筷子", "tax_short_name": "木竹制品", "specification": "", "unit": "箱", "quantity": 50, "unit_price_no_tax": 260.0, "amount_no_tax": 13000.0, "tax_rate_int": 13, "tax_amount": 1690.0, "discount_rate_pct": 0, "is_zero_tax": false},
+        {"name": "竹制一次性筷子", "tax_short_name": "木竹制品", "specification": "", "unit": "箱", "quantity": 50, "unit_price_no_tax": 220.0, "amount_no_tax": 11000.0, "tax_rate_int": 13, "tax_amount": 1430.0, "discount_rate_pct": 0, "is_zero_tax": false},
+        {"name": "不锈钢筷子", "tax_short_name": "日用金属制品", "specification": "", "unit": "箱", "quantity": 50, "unit_price_no_tax": 205.0, "amount_no_tax": 10250.0, "tax_rate_int": 13, "tax_amount": 1332.5, "discount_rate_pct": 0, "is_zero_tax": false},
+        {"name": "塑料筷子", "tax_short_name": "塑料制品", "specification": "", "unit": "箱", "quantity": 50, "unit_price_no_tax": 180.0, "amount_no_tax": 9000.0, "tax_rate_int": 13, "tax_amount": 1170.0, "discount_rate_pct": 0, "is_zero_tax": false}
+      ]
+    },
+    {
+      "op": "blue_invoice", "date": "2026-06-26", "invoiceMold": 0, "specificBus": "-1", "minus": "-1", "cezsFlag": "0", "ceType": -1, "taxFlag": "0", "kpzrrFlag": "0",
+      "buyer": {"cname": "杭州郎腾翻译服务有限公司", "nsrid": "913320073964355939", "addressInfo": "杭州市西湖区灵隐街道18号", "purPhoneNum": "0571-80655519", "purBankName": "上海浦东发展银行杭州和睦支行", "bankAccount": "95222827475039401"},
+      "transactor": "", "note1": "",
+      "items": [
+        {"name": "描金工艺木筷子", "tax_short_name": "木竹制品", "specification": "", "unit": "双", "quantity": 30, "unit_price_no_tax": 1620.0, "amount_no_tax": 48600.0, "tax_rate_int": 13, "tax_amount": 6318.0, "discount_rate_pct": 0, "is_zero_tax": false},
+        {"name": "描花工艺竹筷子", "tax_short_name": "木竹制品", "specification": "", "unit": "双", "quantity": 50, "unit_price_no_tax": 1050.0, "amount_no_tax": 52500.0, "tax_rate_int": 13, "tax_amount": 6825.0, "discount_rate_pct": 0, "is_zero_tax": false}
+      ]
+    }
+  ]
+}

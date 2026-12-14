@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+*.bak
+*.bak.*
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
+/tmp/
