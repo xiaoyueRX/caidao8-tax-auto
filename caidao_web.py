@@ -267,12 +267,13 @@ function renderActivities(list) {
         <div>
           <span class="tag">${esc(a.productCode)}</span>
           <span class="tag">${esc(a.productName)}</span>
-          ${a.matched_plan ? `<span class="tag tag-ok">内置满分方案: ${esc(a.matched_plan)}</span>` : `<span class="tag">新案例将自动 AI 解析 PDF</span>`}
+          ${a.matched_plan ? `<span class="tag tag-ok">内置满分方案: ${esc(a.matched_plan)}</span>` : ((a.productName || '').includes('电子发票') ? `<span class="tag">新案例将自动 AI 解析 PDF</span>` : `<span class="tag tag-ok">自动适配</span>`)}
         </div>
       </div>
       <div class="actions">
         <button class="btn btn-ok btn-sm" onclick='startJob("all", ${JSON.stringify(a)})'>一键全模块</button>
         <button class="btn btn-ghost btn-sm" onclick='startJob("sheet", ${JSON.stringify(a)})'>网厅申报</button>
+        <button class="btn btn-ghost btn-sm" onclick='startJob("zrr", ${JSON.stringify(a)})'>自然人个税</button>
         <button class="btn btn-ghost btn-sm" onclick='startJob("inv", ${JSON.stringify(a)})'>数电开票</button>
         <button class="btn btn-ghost btn-sm" onclick='startJob("auth", ${JSON.stringify(a)})'>发票认证</button>
       </div>
@@ -335,7 +336,8 @@ async function startJob(mode, act) {
       clear,
       activity_id: act.activityId || '',
       company: act.company || '',
-      case_name: act.caseName || ''
+      case_name: act.caseName || '',
+      product_name: act.productName || ''
     });
     if (pollTimer) clearInterval(pollTimer);
     pollTimer = setInterval(() => pollJob(res.job_id), 1000);

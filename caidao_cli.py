@@ -1290,6 +1290,8 @@ JSON 结构：
         for _retry in range(5):
             if "var pt={" in h_gz:
                 break
+            if _retry >= 1:
+                self.req(f"{BASE_MAIN}/student/systemChoose?activityid={activity_id}")
             self.req(f"{BASE_MAIN}/zonghesb/autocreategz?logid={logid}", data="", headers={"X-Requested-With": "XMLHttpRequest", "Referer": f"{BASE_MAIN}/zonghesb/gongzi?logid={logid}"})
             time.sleep(2.0)
             _, _, h_gz = self.req(f"{BASE_MAIN}/zonghesb/gongzi?logid={logid}")
