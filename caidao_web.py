@@ -7,7 +7,7 @@ import urllib.parse
 import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from caidao_cli import CaidaoClient, load_dotenv, match_builtin_plan
+from caidao_cli import CaidaoClient, load_dotenv, match_builtin_plan, match_builtin_zrr_plan
 
 load_dotenv()
 
@@ -74,6 +74,10 @@ def _run_job_thread(job_id, creds, params):
             for lg in res.get("logs", []):
                 log(lg)
             log(f"数电开票完成, inv_score={res.get('inv_score')}")
+        elif mode == "zrr":
+            zp = match_builtin_zrr_plan(company, case_name)
+            zplan = json.load(open(zp, encoding="utf-8")) if zp else None
+            res = cli.run_personal_tax_auto(act_id, zrr_plan=zplan, clear_first=clear_first, log_cb=log)
         elif mode == "auth":
             res = cli.run_auth_auto(act_id)
             for lg in res.get("logs", []):
@@ -86,6 +90,7 @@ def _run_job_thread(job_id, creds, params):
                 auto_match=True,
                 company=company,
                 case_name=case_name,
+                product_name=params.get("product_name", ""),
                 log_cb=log,
             )
 
@@ -427,7 +432,7 @@ class CaidaoHandler(BaseHTTPRequestHandler):
                 cli.login()
                 acts = cli.list_activities_and_cases()
                 for a in acts:
-                    pfile = match_builtin_plan(a.get("company", ""), a.get("caseName", ""))
+                    pfile = match_builtin_plan(a.get("company", ""), a.get("caseName", "")) or match_builtin_zrr_plan(a.get("company", ""), a.get("caseName", ""))
                     a["matched_plan"] = os.path.basename(pfile) if pfile else ""
                 scores = cli.get_scores()
                 return self._send_json({"activities": acts, "scores": scores})

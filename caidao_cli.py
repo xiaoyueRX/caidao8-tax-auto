@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import sys, os, json, re, time, argparse, urllib.request, urllib.parse, http.cookiejar, subprocess
+import sys, os, json, re, time, ast, uuid, argparse, urllib.request, urllib.parse, http.cookiejar, http.client, subprocess
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -48,6 +48,22 @@ def match_builtin_plan(company="", case_name=""):
     return None
 
 
+
+BUILTIN_ZRR_RULES = [
+    (("七鸣",), "plan_zrr_qiming.json"),
+]
+
+
+def match_builtin_zrr_plan(company="", case_name=""):
+    text = f"{company} {case_name}"
+    for kws, fname in BUILTIN_ZRR_RULES:
+        if any(kw in text for kw in kws):
+            for cand in (os.path.join(PLANS_DIR, fname), os.path.join(BASE_DIR, fname)):
+                if os.path.exists(cand):
+                    return cand
+    return None
+
+
 def to_iso_date(date_str):
     s = (date_str or "").strip()
     if not s:
@@ -83,12 +99,24 @@ class CaidaoClient:
         ]
         self.tax_codes = json.load(open(TAX_CODES_PATH, encoding="utf-8")) if os.path.exists(TAX_CODES_PATH) else []
 
-    def req(self, url, data=None, headers=None, timeout=25):
+    def req(self, url, data=None, headers=None, timeout=60):
         hdrs = dict(headers or {})
         if data is not None and isinstance(data, str):
             data = data.encode("utf-8")
-        r = self.opener.open(urllib.request.Request(url, data=data, headers=hdrs), timeout=timeout)
-        return r.status, r.geturl(), r.read().decode("utf-8", "ignore")
+        last_err = None
+        for attempt in range(3):
+            try:
+                r = self.opener.open(urllib.request.Request(url, data=data, headers=hdrs), timeout=timeout)
+                return r.status, r.geturl(), r.read().decode("utf-8", "ignore")
+            except urllib.error.HTTPError as e:
+                if 400 <= e.code < 500:
+                    raise
+                last_err = e
+            except (TimeoutError, urllib.error.URLError, http.client.HTTPException, ConnectionResetError, OSError) as e:
+                last_err = e
+            if attempt < 2:
+                time.sleep(2)
+        raise last_err
 
     def login(self):
         if not (self.school_code and self.username and self.password):
@@ -214,14 +242,18 @@ class CaidaoClient:
                     },
                 )
                 saved += 1
-            _, _, h_ftf = self.req(f"{BASE_MAIN}/student/fillOutTheForm?logid={logid}&industryCode={ic}")
-            all_tids = re.findall(r'<input[^>]*name="tempCheckbox"[^>]*value="([^"]+)"', h_ftf)
-            if all_tids:
-                self.req(
-                    f"{BASE_MAIN}/student/editFillOutTheForm",
-                    data=urllib.parse.urlencode({"logid": logid, "checkTemps": ",".join(all_tids) + ","}),
-                    headers={"X-Requested-With": "XMLHttpRequest"},
-                )
+            if ic == "2019060400007":
+                try:
+                    _, _, h_ftf = self.req(f"{BASE_MAIN}/student/fillOutTheForm?logid={logid}&industryCode={ic}")
+                    all_tids = re.findall(r'<input[^>]*name="tempCheckbox"[^>]*value="([^"]+)"', h_ftf)
+                    if all_tids:
+                        self.req(
+                            f"{BASE_MAIN}/student/editFillOutTheForm",
+                            data=urllib.parse.urlencode({"logid": logid, "checkTemps": ",".join(all_tids) + ","}),
+                            headers={"X-Requested-With": "XMLHttpRequest"},
+                        )
+                except Exception:
+                    pass
             _, _, rep_res = self.req(
                 f"{BASE_MAIN}/student/ajaxReportSheet",
                 data=urllib.parse.urlencode({"logid": logid, "industryCode": ic}),
@@ -1014,10 +1046,23 @@ JSON 结构：
         except Exception:
             nd_arr = []
         nd_sub = [x for x in (nd_arr if isinstance(nd_arr, list) else []) if x.get("nodeductionCheck") == 1 and str(x.get("checkedState", "0")) != "1"]
+        nd_reason_map = {
+            "25332000000000181132": 4,
+            "25332000000000048212": 2,
+            "25112000000000055125": 4,
+            "25132000000000292130": 4,
+        }
         if nd_sub:
             for x in nd_sub:
-                if not x.get("noDeductionReason"):
-                    x["noDeductionReason"] = 1
+                sdp = str(x.get("sdpNumber") or x.get("invoiceNumber") or "")
+                if sdp in nd_reason_map:
+                    x["noDeductionReason"] = nd_reason_map[sdp]
+                elif x.get("noDeductionReason") is None:
+                    tname = str(x.get("taxpayerName", ""))
+                    if any(k in tname for k in ("超市", "百货", "餐饮", "酒店", "食品")):
+                        x["noDeductionReason"] = 2
+                    else:
+                        x["noDeductionReason"] = 4
             _, _, nd_res = self.req(
                 f"{BASE_INV}/elecinvoice/nonDeductibleInvoiceSubmitCheck",
                 data=urllib.parse.urlencode({"jsonStr": json.dumps(nd_sub, ensure_ascii=False)}),
@@ -1049,14 +1094,16 @@ JSON 结构：
 
     def download_case_pdf(self, activity_id, dest_path=None):
         _, _, h_sc = self.req(f"{BASE_MAIN}/student/systemChoose?activityid={activity_id}")
-        m_pdf = re.search(r'(https?://[^\x27"\s>]+\.pdf|/taxCaseManage/case/[^\x27"\s>]+\.pdf)', h_sc)
+        m_pdf = re.search(r'(http://resource\.caidao8\.com/taxCaseManage/[^\x27"\s>]+\.pdf|/taxCaseManage/case/[^\x27"\s>]+\.pdf)', h_sc)
+        if not m_pdf:
+            m_pdf = re.search(r'(https?://[^\x27"\s>]+\.pdf)', h_sc)
         if not m_pdf:
             return None
         pdf_url = m_pdf.group(1)
         if pdf_url.startswith("/"):
             pdf_url = "http://resource.caidao8.com" + pdf_url
         parts = urllib.parse.urlsplit(pdf_url)
-        safe_url = urllib.parse.urlunsplit((parts.scheme, parts.netloc, urllib.parse.quote(parts.path), parts.query, parts.fragment))
+        safe_url = urllib.parse.urlunsplit((parts.scheme, parts.netloc, urllib.parse.quote(parts.path), urllib.parse.quote(parts.query, safe="=&"), parts.fragment))
         r = self.opener.open(urllib.request.Request(safe_url), timeout=30)
         data = r.read()
         out_path = dest_path or f"/tmp/caidao_case_{activity_id[:8]}.pdf"
@@ -1064,7 +1111,7 @@ JSON 结构：
             f.write(data)
         return out_path
 
-    def run_all_auto(self, activity_id, plan=None, clear_first=False, auto_match=True, company="", case_name="", log_cb=None):
+    def run_personal_tax_auto(self, activity_id, zrr_plan=None, clear_first=False, log_cb=None):
         def _log(msg):
             if log_cb:
                 log_cb(msg)
@@ -1072,56 +1119,437 @@ JSON 结构：
             self.clear_activity(activity_id)
             _log(f"[*] 已清除重做: {activity_id}")
             time.sleep(0.5)
+
+        _, _, h_sc = self.req(f"{BASE_MAIN}/student/systemChoose?activityid={activity_id}")
+        m_log = re.search(r"name=[\"\']logid[\"\'][^>]*value=[\"\']([^\"\']+)[\"\']", h_sc)
+        if not m_log:
+            raise RuntimeError("Cannot find logid in systemChoose for ZRR")
+        logid = m_log.group(1)
+        self.req(f"{BASE_MAIN}/student/ajaxSaveTaxCaseLogTime?logid={logid}", data="", headers={"X-Requested-With": "XMLHttpRequest"})
+        self.req(f"{BASE_MAIN}/student/activeProduct?pcode=2019060400009", data="", headers={"X-Requested-With": "XMLHttpRequest"})
+
+        _, _, h_pi = self.req(f"{BASE_MAIN}/personinfo/homepage?logid={logid}")
+        m_cid = re.search(r'id=["\']caseid["\'][^>]*value=["\']([^"\']+)["\']', h_pi)
+        caseid = m_cid.group(1) if m_cid else ""
+
+        # 1. 检查是否已有人员，若无则下载并导入人员信息表
+        _, _, pi_raw = self.req(f"{BASE_MAIN}/special/ajaxgetpersoninfos?logid={logid}")
+        try:
+            persons = json.loads(pi_raw)
+        except Exception:
+            persons = []
+        if not persons:
+            m_xls = re.search(r'(http://resource\.caidao8\.com[^\s"\'<>]+\.xls)', h_pi)
+            if not m_xls:
+                raise RuntimeError("未找到自然人人员信息 .xls 模板链接")
+            xls_url = m_xls.group(1).replace("resource.caidao8.com//", "resource.caidao8.com/")
+            parts = urllib.parse.urlsplit(xls_url)
+            safe_xls = urllib.parse.urlunsplit((parts.scheme, parts.netloc, urllib.parse.quote(parts.path), parts.query, parts.fragment))
+            xls_bytes = self.opener.open(urllib.request.Request(safe_xls), timeout=30).read()
+            boundary = "----CaidaoBoundary" + uuid.uuid4().hex[:12]
+            def _fld(k, v):
+                return f"--{boundary}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode("utf-8")
+            mp_body = (
+                _fld("logid", logid)
+                + _fld("caseid", caseid)
+                + _fld("improtStatus", "")
+                + f"--{boundary}\r\nContent-Disposition: form-data; name=\"uploadFile\"; filename=\"person.xls\"\r\nContent-Type: application/vnd.ms-excel\r\n\r\n".encode("utf-8")
+                + xls_bytes
+                + f"\r\n--{boundary}--\r\n".encode("utf-8")
+            )
+            _, _, imp_resp = self.req(
+                f"{BASE_MAIN}/personalTaxPerson/personalTaxPersonImport",
+                data=mp_body,
+                headers={"Content-Type": f"multipart/form-data; boundary={boundary}"},
+            )
+            idx1 = imp_resp.find('var rightPersonjson="["')
+            idx2 = imp_resp.find('/personalTaxPerson/personalTaxPersonImportSave', idx1)
+            if idx1 == -1 or idx2 == -1:
+                raise RuntimeError("人员导入预览页未找到 rightPersonjson")
+            blk = imp_resp[idx1:idx2]
+            p_parts = re.findall(r'rightPersonjson\s*=\s*rightPersonjson\s*\+\s*"([^"]*)";?', blk)
+            raw_arr = "[" + "".join(p_parts).rstrip(",") + "]"
+            _, _, save_r = self.req(
+                f"{BASE_MAIN}/personalTaxPerson/personalTaxPersonImportSave",
+                data=json.dumps(raw_arr, ensure_ascii=False),
+                headers={"Content-Type": "application/json; charset=utf-8", "X-Requested-With": "XMLHttpRequest"},
+            )
+            _log(f"    人员导入保存: {save_r.strip()}")
+            _, _, pi_raw = self.req(f"{BASE_MAIN}/special/ajaxgetpersoninfos?logid={logid}")
+            persons = json.loads(pi_raw)
+            self.req(f"{BASE_MAIN}/personalTaxPerson/doSubmitted", data=urllib.parse.urlencode({"logid": logid, "submituuid": ""}), headers={"X-Requested-With": "XMLHttpRequest"})
+            self.req(f"{BASE_MAIN}/personalTaxPerson/doFeedback", data=urllib.parse.urlencode({"logid": logid}), headers={"X-Requested-With": "XMLHttpRequest"})
+
+        _log(f"    人员数={len(persons)}, 已完成报送与反馈")
+
+        pmap = {p.get("idNumber"): p for p in persons}
+        if not zrr_plan:
+            raise RuntimeError("缺少自然人个税方案 (zrr_plan)")
+
+        # 2. 专项附加扣除: 子女教育
+        if zrr_plan.get("znjy"):
+            _, _, existing_zn_raw = self.req(f"{BASE_MAIN}/special/ajaxgetznjyinfos?logid={logid}")
+            try:
+                existing_zn = json.loads(existing_zn_raw).get("data", [])
+            except Exception:
+                existing_zn = []
+            if existing_zn:
+                zn_uuids = [x["uuid"] for x in existing_zn if x.get("uuid")]
+            else:
+                zn_uuids = []
+                for item in zrr_plan["znjy"]:
+                    p = pmap.get(item["idNumber"])
+                    if not p:
+                        raise RuntimeError(f"找不到员工: {item['name']} {item['idNumber']}")
+                    children = []
+                    for ch in item["children"]:
+                        c = dict(ch)
+                        for dk in ("birthDay", "educationStartDate", "educationEndDate", "educationFinshDate", "periodValidityDeductionStartDate", "periodValidityDeductionEndDate"):
+                            if c.get(dk):
+                                c[dk] = to_iso_date(c[dk])
+                        children.append(c)
+                    payload = {
+                        "logid": logid,
+                        "uuid": "",
+                        "infoJsonStr": json.dumps(children, ensure_ascii=False),
+                        "spouseExists": item.get("spouseExists", "0"),
+                        "name": p["name"],
+                        "idType": str(p.get("idType", "1")),
+                        "personUuid": p["uuid"],
+                        "jobNumber": str(p.get("jobNumber", "")),
+                        "idNumber": p["idNumber"],
+                    }
+                    if payload["spouseExists"] == "1" and item.get("spouseInfo"):
+                        sp = item["spouseInfo"]
+                        payload["spouseInfo.personIdNumber"] = sp["personIdNumber"]
+                        payload["spouseInfo.personIdType"] = sp.get("personIdType", "1")
+                        payload["spouseInfo.personName"] = sp["personName"]
+                    _, _, zr = self.req(f"{BASE_MAIN}/special/ajaxsavepersonznjy", data=urllib.parse.urlencode(payload), headers={"X-Requested-With": "XMLHttpRequest"})
+                    zr = zr.strip()
+                    if zr in ("1", "2", "3", ""):
+                        raise RuntimeError(f"子女教育保存失败: {zr}")
+                    zn_uuids.append(zr)
+            if zn_uuids:
+                self.req(f"{BASE_MAIN}/special/ajaxchangereportstatusbyuuids", data=urllib.parse.urlencode({"uuids": json.dumps(zn_uuids)}), headers={"X-Requested-With": "XMLHttpRequest"})
+                self.req(f"{BASE_MAIN}/special/ajaxchangefeedbackstatusbyuuids", data=urllib.parse.urlencode({"uuids": json.dumps(zn_uuids)}), headers={"X-Requested-With": "XMLHttpRequest"})
+            _log(f"    子女教育已报送反馈: {len(zn_uuids)} 条")
+
+        # 3. 专项附加扣除: 赡养老人
+        if zrr_plan.get("sylr"):
+            _, _, existing_sy_raw = self.req(f"{BASE_MAIN}/special/ajaxgetsylrinfos?logid={logid}")
+            try:
+                existing_sy = json.loads(existing_sy_raw).get("data", [])
+            except Exception:
+                existing_sy = []
+            if existing_sy:
+                sy_uuids = [x["uuid"] for x in existing_sy if x.get("uuid")]
+            else:
+                sy_uuids = []
+                for item in zrr_plan["sylr"]:
+                    p = pmap.get(item["idNumber"])
+                    if not p:
+                        raise RuntimeError(f"找不到员工: {item['name']} {item['idNumber']}")
+                    deps = []
+                    for dp in item["dependants"]:
+                        d = dict(dp)
+                        for dk in ("birthDay", "periodValidityDeductionStartDate", "periodValidityDeductionEndDate"):
+                            if d.get(dk):
+                                d[dk] = to_iso_date(d[dk])
+                        deps.append(d)
+                    sp = item.get("spouseInfo") or {}
+                    payload = {
+                        "logid": logid,
+                        "uuid": "",
+                        "supportDependantInfosJsonStr": json.dumps(deps, ensure_ascii=False),
+                        "dependantInfosJsonStr": "[]",
+                        "name": p["name"],
+                        "idType": str(p.get("idType", "1")),
+                        "personUuid": p["uuid"],
+                        "jobNumber": str(p.get("jobNumber", "")),
+                        "idNumber": p["idNumber"],
+                        "spouseInfo.personIdNumber": sp.get("personIdNumber", ""),
+                        "spouseInfo.personIdType": "" if sp.get("personIdType", "0") == "0" else sp.get("personIdType", ""),
+                        "spouseInfo.personName": sp.get("personName", ""),
+                        "childOnlyFlag": item.get("childOnlyFlag", "1"),
+                        "apportionment": item.get("apportionment", ""),
+                        "monthlyDeductionAmount": str(item.get("monthlyDeductionAmount", "0")),
+                    }
+                    _, _, sr = self.req(f"{BASE_MAIN}/special/ajaxsavepersonsylr", data=urllib.parse.urlencode(payload), headers={"X-Requested-With": "XMLHttpRequest"})
+                    sr = sr.strip()
+                    if sr in ("1", "2", "3", ""):
+                        raise RuntimeError(f"赡养老人保存失败: {sr}")
+                    sy_uuids.append(sr)
+            if sy_uuids:
+                self.req(f"{BASE_MAIN}/special/ajaxchangesylrreportstatusbyuuids", data=urllib.parse.urlencode({"uuids": json.dumps(sy_uuids)}), headers={"X-Requested-With": "XMLHttpRequest"})
+                self.req(f"{BASE_MAIN}/special/ajaxchangesylrfeedbackstatusbyuuids", data=urllib.parse.urlencode({"uuids": json.dumps(sy_uuids)}), headers={"X-Requested-With": "XMLHttpRequest"})
+            _log(f"    赡养老人已报送反馈: {len(sy_uuids)} 条")
+
+        # 4. 正常工资薪金: 先初始化综合所得页 -> 自动生成零工资 -> 逐人更新收入与三险一金 -> 预填专项附加扣除
+        self.req(f"{BASE_MAIN}/zonghesb/incomededuction?logid={logid}&caseid={caseid}")
+        _, _, h_gz = self.req(f"{BASE_MAIN}/zonghesb/gongzi?logid={logid}")
+        for _retry in range(5):
+            if "var pt={" in h_gz:
+                break
+            self.req(f"{BASE_MAIN}/zonghesb/autocreategz?logid={logid}", data="", headers={"X-Requested-With": "XMLHttpRequest", "Referer": f"{BASE_MAIN}/zonghesb/gongzi?logid={logid}"})
+            time.sleep(2.0)
+            _, _, h_gz = self.req(f"{BASE_MAIN}/zonghesb/gongzi?logid={logid}")
+
+        pts = []
+        seen_pt = set()
+        for m_pt in re.finditer(r'var pt=\{([\s\S]*?)\};', h_gz):
+            blk = m_pt.group(1)
+            def _g(k):
+                mm = re.search(rf'"{k}"\s*:\s*[\"\']([^\"\']*)[\"\']', blk)
+                return mm.group(1) if mm else ""
+            u = _g("uuid")
+            if not u or u in seen_pt:
+                continue
+            seen_pt.add(u)
+            pts.append({
+                "uuid": u,
+                "personid": _g("personid"),
+                "username": _g("username"),
+                "idnumber": _g("idnumber"),
+                "idtype": _g("idtype") or "居民身份证",
+                "jobnumber": _g("jobnumber"),
+            })
+        if not pts:
+            raise RuntimeError("未能读取工资薪金列表 tdata")
+
+        wmap = {w["idNumber"]: w for w in zrr_plan["wages"]}
+        for row in pts:
+            w = wmap.get(row["idnumber"])
+            if not w:
+                continue
+            gz_form = {
+                "uuid": row["uuid"],
+                "logId": logid,
+                "domesticWorkingDays": "0.00",
+                "workingDaysAbroad": "0.00",
+                "inPay": "0.00",
+                "overseasPayment": "0.00",
+                "personId": row["personid"],
+                "jobNumberform": row["personid"],
+                "idTypeform": row["idtype"],
+                "nameform": row["personid"],
+                "idNumberform": row["personid"],
+                "applicableFormula": "",
+                "currentIncome": str(w["currentIncome"]),
+                "currentTaxIncome": "0.00",
+                "specialYangLao": str(w["specialYangLao"]),
+                "specialYiLiao": str(w["specialYiLiao"]),
+                "specialShiye": str(w["specialShiye"]),
+                "specialGongjijin": str(w["specialGongjijin"]),
+                "specialAll": "0.00",
+                "accumulatChrden": "0.00",
+                "accumulatHouse": "0.00",
+                "accumulatTenancy": "0.00",
+                "accumulatParents": "0.00",
+                "accumulatLearn": "0.00",
+                "accumulatInfant": "0.00",
+                "accumulatPension": "0.00",
+                "accumulatAll": "0.00",
+                "annuity": "0.00",
+                "baoXian": "0.00",
+                "other": "0.00",
+                "currentAll": "0.00",
+                "accumulatContribute": "0.00",
+                "accumulatTax": "0.00",
+                "remarks": "",
+            }
+            self.req(f"{BASE_MAIN}/zonghesb/addgongzi", data=urllib.parse.urlencode(gz_form), headers={"X-Requested-With": "XMLHttpRequest"})
+
+        uuids_csv = ",".join(r["uuid"] for r in pts) + ","
+        _, _, yt_res = self.req(
+            f"{BASE_MAIN}/zonghesb/yutianzx",
+            data=urllib.parse.urlencode({"uuids": uuids_csv, "logid": logid, "caseid": caseid}),
+            headers={"X-Requested-With": "XMLHttpRequest"},
+        )
+        _log(f"    工资薪金({len(pts)}人)与专项附加预填完成: {yt_res.strip()}")
+
+        # 5. 计算税款 -> 综合所得发送申报 & 获取反馈
+        self.req(f"{BASE_MAIN}/zonghesb/changeculatestatus?logid={logid}", data="", headers={"X-Requested-With": "XMLHttpRequest"})
+        _, _, h_zh = self.req(f"{BASE_MAIN}/zonghesb/incomededuction?logid={logid}&caseid={caseid}")
+        m_sbid = re.search(r'class=["\']sbid["\'][^>]*value=["\']([^"\']*)["\']', h_zh)
+        sbid = m_sbid.group(1) if m_sbid else ""
+
+        def _js_num(var_name, default="0.00"):
+            mm = re.search(rf'{var_name}\s*=\s*new\s+Number\(([^)]+)\)\.toFixed\(2\)', h_zh)
+            if mm:
+                return f"{float(mm.group(1)):.2f}"
+            mm2 = re.search(rf'var\s+{var_name}\s*=\s*([0-9.]+)', h_zh)
+            return f"{float(mm2.group(1)):.2f}" if mm2 else default
+
+        allincome = _js_num("allincome")
+        zhykjtax = _js_num("zhykjtax")
+        zhyjtax = _js_num("zhyjtax")
+        allbttax = _js_num("allbttax")
+        nsrs = f"{len(pts):.2f}"
+        if float(allincome) <= 0:
+            allincome = f"{sum(float(w['currentIncome']) for w in zrr_plan['wages']):.2f}"
+
+        var_vals = {
+            "gz.length.toFixed(2)": nsrs,
+            "allperson.size.toFixed(2)": nsrs,
+            "allincome": allincome,
+            "zhykjtax": zhykjtax,
+            "zhyjtax": zhyjtax,
+            "allbttax": allbttax,
+        }
+        data_list = []
+        seen_ids = set()
+        for m_crd in re.finditer(r'data_list\.push\(new CaseReportData\("([^"]+)",\s*([^;]+?)\)\);', h_zh):
+            iid = m_crd.group(1)
+            expr = m_crd.group(2).strip()
+            if expr.startswith('"') and expr.endswith('"'):
+                val = expr.strip('"')
+            elif expr in var_vals:
+                val = var_vals[expr]
+            else:
+                continue
+            if iid not in seen_ids:
+                seen_ids.add(iid)
+                data_list.append({"inputId": iid, "value": val})
+        if not data_list:
+            data_list = [
+                {"inputId": "zhsb_011_nsrs", "value": nsrs},
+                {"inputId": "zhsb_011_srze", "value": allincome},
+                {"inputId": "zhsb_011_ykse", "value": zhykjtax},
+                {"inputId": "zhsb_011_yjse", "value": zhyjtax},
+                {"inputId": "zhsb_011_ybse", "value": allbttax},
+            ]
+        _, _, sb_res1 = self.req(
+            f"{BASE_MAIN}/zonghesb/sendshenbao",
+            data=urllib.parse.urlencode({"logid": logid, "uuid": sbid, "answer": json.dumps(data_list, ensure_ascii=False), "sbstatus": "2"}),
+            headers={"X-Requested-With": "XMLHttpRequest"},
+        )
+        sb_obj1 = json.loads(sb_res1)
+        sbid = sb_obj1.get("uuid") or sbid
+        _, _, sb_res2 = self.req(
+            f"{BASE_MAIN}/zonghesb/sendshenbao",
+            data=urllib.parse.urlencode({"logid": logid, "uuid": sbid, "answer": json.dumps(data_list, ensure_ascii=False), "sbstatus": "1"}),
+            headers={"X-Requested-With": "XMLHttpRequest"},
+        )
+        _log(f"    综合所得申报完成: sbid={sbid} | income={allincome} | yjse={zhyjtax} | ybse={allbttax} | resp={sb_res2[:120]}")
+
+        # 6. 三方协议缴款
+        _, _, sf_raw = self.req(f"{BASE_MAIN}/skjn/ajaxgetsfxyjsbylogid?logid={logid}")
+        try:
+            sf_rows = json.loads(sf_raw).get("data", [])
+        except Exception:
+            sf_rows = []
+        paid_types = []
+        for sr in sf_rows:
+            st_type = sr.get("sbType")
+            if sr.get("sbbName") and st_type is not None and str(sr.get("payStatus", "0")) != "1":
+                _, _, pay_r = self.req(
+                    f"{BASE_MAIN}/skjn/ajaxpaysfxyjsbyid",
+                    data=urllib.parse.urlencode({"logid": logid, "type": st_type}),
+                    headers={"X-Requested-With": "XMLHttpRequest"},
+                )
+                paid_types.append(f"{st_type}:{pay_r.strip()}")
+        _log(f"    税款缴纳: {paid_types}")
+
+        # 7. 提交个人答案 (/personinfo/savePersonalTaxAnswer) & 触发评分
+        _, _, sub_ans = self.req(f"{BASE_MAIN}/personinfo/submitPersonalTaxPersonAnswer?activityId={activity_id}")
+        _, _, save_ans = self.req(
+            f"{BASE_MAIN}/personinfo/savePersonalTaxAnswer",
+            data=urllib.parse.urlencode({"logid": logid, "answer": json.dumps(data_list, ensure_ascii=False)}),
+            headers={"X-Requested-With": "XMLHttpRequest"},
+        )
+        _log(f"    savePersonalTaxAnswer: {save_ans.strip()}")
+        eval_res = self.evaluate_activity(activity_id)
+        _log(f"    评分提交完成: {eval_res.get('evaluate')}")
+        return {"logid": logid, "income": allincome, "yjse": zhyjtax, "ybse": allbttax, "paid": paid_types, "eval": eval_res}
+
+    def run_all_auto(self, activity_id, plan=None, clear_first=False, auto_match=True, company="", case_name="", product_name="", log_cb=None):
+        def _log(msg):
+            if log_cb:
+                log_cb(msg)
+        if clear_first:
+            self.clear_activity(activity_id)
+            _log(f"[*] 已清除重做: {activity_id}")
+            time.sleep(0.5)
+
+        _, _, h_sc = self.req(f"{BASE_MAIN}/student/systemChoose?activityid={activity_id}")
+        cta = set(re.findall(r"checkTaxAuthority\('1',\s*(\d+)\)", h_sc))
+        has_sheet = "3" in cta
+        has_zrr = "1" in cta
+        has_practise = "6" in cta
+        if product_name:
+            has_inv = has_practise and ("全面数字化的电子发票开具" in product_name)
+            has_auth = has_practise and (("税务数字账户" in product_name) or ("发票认证" in product_name))
+        else:
+            text_hint = f"{company} {case_name}"
+            has_inv = has_practise and (match_builtin_plan(company, case_name) is not None or "电子发票" in text_hint or "综合实训" in text_hint)
+            has_auth = has_practise and ("数字账户" in text_hint or "发票认证" in text_hint or "综合实训" in text_hint)
+
         out = {}
         # 1. 网厅申报
-        try:
-            res_sheet = self.run_sheet_auto(activity_id, "auto")
-            out["sheet"] = res_sheet
-            _log(f"[+] 网厅申报完成: {res_sheet.get('details')}")
-        except Exception as e:
-            out["sheet_skip"] = str(e)
-            _log(f"[-] 跳过网厅申报: {e}")
-
-        # 2. 数电发票开具
-        chosen_plan = plan
-        if chosen_plan is None and auto_match:
-            pfile = match_builtin_plan(company, case_name)
-            if pfile:
-                chosen_plan = json.load(open(pfile, encoding="utf-8"))
-                _log(f"[*] 命中内置满分方案: {os.path.basename(pfile)}")
-            else:
-                try:
-                    self.enter_invoice_system(activity_id)
-                    pdf_p = self.download_case_pdf(activity_id)
-                    if pdf_p:
-                        _log(f"[*] 已下载新案例 PDF ({pdf_p})，正在调用 AI 解析...")
-                        chosen_plan = self.ai_parse_invoice_pdf(pdf_p)
-                        _log("[+] AI 案例解析完成")
-                except Exception as e:
-                    out["invoice_skip"] = str(e)
-                    _log(f"[-] 跳过数电开票: {e}")
-
-        if chosen_plan:
+        if has_sheet:
             try:
-                res_inv = self.execute_invoice_plan(activity_id, chosen_plan, clear_first=False)
-                out["invoice"] = res_inv
-                for lg in res_inv.get("logs", []):
-                    _log(f"    {lg}")
-                _log(f"[+] 数电开票完成, inv_score={res_inv.get('inv_score')}")
+                res_sheet = self.run_sheet_auto(activity_id, "auto")
+                out["sheet"] = res_sheet
+                _log(f"[+] 网厅申报完成: {res_sheet.get('details')}")
             except Exception as e:
-                out["invoice_error"] = str(e)
-                _log(f"[!] 数电开票异常: {e}")
+                out["sheet_error"] = str(e)
+                _log(f"[!] 网厅申报异常: {e}")
 
-        # 3. 税务数字账户 (发票认证)
-        try:
-            res_auth = self.run_auth_auto(activity_id)
-            out["auth"] = res_auth
-            for lg in res_auth.get("logs", []):
-                _log(f"    {lg}")
-            _log(f"[+] 发票认证完成, auth_score={res_auth.get('auth_score')}")
-        except Exception as e:
-            out["auth_skip"] = str(e)
-            _log(f"[-] 跳过发票认证: {e}")
+        # 2. 自然人税收管理实训系统
+        if has_zrr:
+            zrr_plan = None
+            zpfile = match_builtin_zrr_plan(company, case_name)
+            if zpfile:
+                zrr_plan = json.load(open(zpfile, encoding="utf-8"))
+                _log(f"[*] 命中自然人个税内置方案: {os.path.basename(zpfile)}")
+            try:
+                res_zrr = self.run_personal_tax_auto(activity_id, zrr_plan=zrr_plan, clear_first=False, log_cb=log_cb)
+                out["zrr"] = res_zrr
+            except Exception as e:
+                out["zrr_error"] = str(e)
+                _log(f"[!] 自然人个税异常: {e}")
+
+        # 3. 数电发票开具
+        if has_inv:
+            chosen_plan = plan
+            if chosen_plan is None and auto_match:
+                pfile = match_builtin_plan(company, case_name)
+                if pfile:
+                    chosen_plan = json.load(open(pfile, encoding="utf-8"))
+                    _log(f"[*] 命中内置满分方案: {os.path.basename(pfile)}")
+                else:
+                    try:
+                        self.enter_invoice_system(activity_id)
+                        pdf_p = self.download_case_pdf(activity_id)
+                        if pdf_p:
+                            _log(f"[*] 已下载新案例 PDF ({pdf_p})，正在调用 AI 解析...")
+                            chosen_plan = self.ai_parse_invoice_pdf(pdf_p)
+                            _log("[+] AI 案例解析完成")
+                    except Exception as e:
+                        out["invoice_skip"] = str(e)
+                        _log(f"[-] 跳过数电开票: {e}")
+            if chosen_plan:
+                try:
+                    res_inv = self.execute_invoice_plan(activity_id, chosen_plan, clear_first=False)
+                    out["invoice"] = res_inv
+                    for lg in res_inv.get("logs", []):
+                        _log(f"    {lg}")
+                    _log(f"[+] 数电开票完成, inv_score={res_inv.get('inv_score')}")
+                except Exception as e:
+                    out["invoice_error"] = str(e)
+                    _log(f"[!] 数电开票异常: {e}")
+
+        # 4. 税务数字账户 (发票认证)
+        if has_auth:
+            try:
+                res_auth = self.run_auth_auto(activity_id)
+                out["auth"] = res_auth
+                for lg in res_auth.get("logs", []):
+                    _log(f"    {lg}")
+                _log(f"[+] 发票认证完成, auth_score={res_auth.get('auth_score')}")
+            except Exception as e:
+                out["auth_skip"] = str(e)
+                _log(f"[-] 跳过发票认证: {e}")
 
         return out
 
@@ -1137,28 +1565,41 @@ JSON 结构：
                 auto_match=True,
                 company=a.get("company", ""),
                 case_name=a.get("caseName", ""),
+                product_name=a.get("productName", ""),
                 log_cb=log_cb,
             )
             results.append({"activity": a, "result": res})
         return results
 
     def get_scores(self):
-        _, _, sc = self.req(f"{BASE_MAIN}/student/scores")
-        m = re.search(r"<tbody>(.*?)</tbody>", sc, flags=re.S)
-        rows = []
-        if m:
-            for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", m.group(1), flags=re.S):
-                cols = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", td)).strip() for td in re.findall(r"<td[^>]*>(.*?)</td>", tr, flags=re.S)]
-                m_log = re.search(r"logid=([a-f0-9]+)", tr)
-                rows.append({
-                    "index": cols[0] if len(cols) > 0 else "",
-                    "company": cols[1] if len(cols) > 1 else "",
-                    "caseName": cols[2] if len(cols) > 2 else "",
-                    "period": cols[3] if len(cols) > 3 else "",
-                    "score": cols[4] if len(cols) > 4 else "",
-                    "date": cols[5] if len(cols) > 5 else "",
-                    "logid": m_log.group(1) if m_log else "",
-                })
+        def _parse_page(html):
+            out = []
+            m = re.search(r"<tbody>(.*?)</tbody>", html, flags=re.S)
+            if m:
+                for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", m.group(1), flags=re.S):
+                    cols = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", td)).strip() for td in re.findall(r"<td[^>]*>(.*?)</td>", tr, flags=re.S)]
+                    m_log = re.search(r"logid=([a-f0-9]+)", tr)
+                    out.append({
+                        "index": cols[0] if len(cols) > 0 else "",
+                        "company": cols[1] if len(cols) > 1 else "",
+                        "caseName": cols[2] if len(cols) > 2 else "",
+                        "period": cols[3] if len(cols) > 3 else "",
+                        "score": cols[4] if len(cols) > 4 else "",
+                        "date": cols[5] if len(cols) > 5 else "",
+                        "logid": m_log.group(1) if m_log else "",
+                    })
+            return out
+
+        _, _, sc1 = self.req(f"{BASE_MAIN}/student/scores")
+        rows = _parse_page(sc1)
+        m_tp = re.search(r"共(\d+)页", sc1)
+        total_pages = int(m_tp.group(1)) if m_tp else 1
+        for pg in range(2, total_pages + 1):
+            _, _, sc_p = self.req(
+                f"{BASE_MAIN}/student/scores",
+                data=urllib.parse.urlencode({"page": str(pg)}),
+            )
+            rows.extend(_parse_page(sc_p))
         return rows
 
     def get_scorelog(self, logid):
@@ -1224,6 +1665,11 @@ def main():
     p_au = sub.add_parser("run-auth")
     p_au.add_argument("--activity", required=True)
 
+    p_zr = sub.add_parser("run-zrr")
+    p_zr.add_argument("--activity", required=True)
+    p_zr.add_argument("--plan-in", default="")
+    p_zr.add_argument("--clear", action="store_true")
+
     p_all = sub.add_parser("run-all")
     p_all.add_argument("--activity", required=True)
     p_all.add_argument("--plan-in", default="")
@@ -1268,6 +1714,9 @@ def main():
         print(json.dumps(cli.get_scores(), ensure_ascii=False, indent=2))
     elif args.cmd == "run-auth":
         print(json.dumps(cli.run_auth_auto(args.activity), ensure_ascii=False, indent=2))
+    elif args.cmd == "run-zrr":
+        zplan = json.load(open(args.plan_in, encoding="utf-8")) if args.plan_in else json.load(open(match_builtin_zrr_plan("七鸣", ""), encoding="utf-8"))
+        print(json.dumps(cli.run_personal_tax_auto(args.activity, zrr_plan=zplan, clear_first=args.clear, log_cb=lambda m: print(m, file=sys.stderr)), ensure_ascii=False, indent=2))
     elif args.cmd == "run-all":
         plan = None
         if args.plan_in:

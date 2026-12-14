@@ -1,0 +1,168 @@
+{
+  "company": "浙江七鸣教育科技有限公司",
+  "caseName": "浙江七鸣教育科技有限公司-2026年01月-软件行业-自然人税收管理实训系统",
+  "znjy": [
+    {
+      "idNumber": "230101198005040054",
+      "name": "何天仁",
+      "spouseExists": "1",
+      "spouseInfo": {
+        "personName": "苏如",
+        "personIdType": "1",
+        "personIdNumber": "500110198306192264"
+      },
+      "children": [
+        {
+          "personName": "何雨浩",
+          "personIdType": "1",
+          "personIdNumber": "330104200509228256",
+          "birthDay": "2005-09-22",
+          "nationality": "中国",
+          "currentEducationStage": "4",
+          "educationStartDate": "2024-09-01",
+          "educationEndDate": "2028-06-30",
+          "educationFinshDate": null,
+          "studyNationality": "中国",
+          "studySchoolName": "浙江理工大学",
+          "deductionProportion": 100,
+          "periodValidityDeductionStartDate": "2026-01-01",
+          "periodValidityDeductionEndDate": "2026-12-31",
+          "source": "缴纳义务人",
+          "state": "未报送"
+        }
+      ]
+    }
+  ],
+  "sylr": [
+    {
+      "idNumber": "230101198005040054",
+      "name": "何天仁",
+      "childOnlyFlag": "1",
+      "apportionment": "",
+      "monthlyDeductionAmount": "0",
+      "spouseInfo": {
+        "personName": "苏如",
+        "personIdType": "1",
+        "personIdNumber": "500110198306192264"
+      },
+      "dependants": [
+        {
+          "personName": "何大勇",
+          "personIdType": "1",
+          "personIdNumber": "370101195609290019",
+          "nationality": "中国",
+          "relation": "1",
+          "birthDay": "1956-09-29",
+          "periodValidityDeductionStartDate": "2026-01-01",
+          "periodValidityDeductionEndDate": "2026-12-31",
+          "source": "缴纳义务人",
+          "state": "未报送"
+        },
+        {
+          "personName": "林如梅",
+          "personIdType": "1",
+          "personIdNumber": "340801195707020125",
+          "nationality": "中国",
+          "relation": "1",
+          "birthDay": "1957-07-02",
+          "periodValidityDeductionStartDate": "2026-01-01",
+          "periodValidityDeductionEndDate": "2026-12-31",
+          "source": "缴纳义务人",
+          "state": "未报送"
+        }
+      ]
+    }
+  ],
+  "wages": [
+    {
+      "idNumber": "230101198005040054",
+      "name": "何天仁",
+      "currentIncome": "12000.00",
+      "specialYangLao": "960.00",
+      "specialYiLiao": "240.00",
+      "specialShiye": "60.00",
+      "specialGongjijin": "600.00"
+    },
+    {
+      "idNumber": "370101196911080017",
+      "name": "陈体国",
+      "currentIncome": "8000.00",
+      "specialYangLao": "640.00",
+      "specialYiLiao": "160.00",
+      "specialShiye": "40.00",
+      "specialGongjijin": "400.00"
+    },
+    {
+      "idNumber": "46010119850715007X",
+      "name": "伊晟",
+      "currentIncome": "15896.00",
+      "specialYangLao": "1271.68",
+      "specialYiLiao": "317.92",
+      "specialShiye": "79.48",
+      "specialGongjijin": "794.80"
+    },
+    {
+      "idNumber": "230101197404150096",
+      "name": "赵瑞伟",
+      "currentIncome": "12563.21",
+      "specialYangLao": "1005.06",
+      "specialYiLiao": "251.26",
+      "specialShiye": "62.82",
+      "specialGongjijin": "628.16"
+    },
+    {
+      "idNumber": "130183199001261701",
+      "name": "肖智",
+      "currentIncome": "5968.00",
+      "specialYangLao": "477.44",
+      "specialYiLiao": "119.36",
+      "specialShiye": "29.84",
+      "specialGongjijin": "298.40"
+    },
+    {
+      "idNumber": "23010119830619003X",
+      "name": "杨李",
+      "currentIncome": "9861.36",
+      "specialYangLao": "788.91",
+      "specialYiLiao": "197.23",
+      "specialShiye": "49.31",
+      "specialGongjijin": "493.07"
+    },
+    {
+      "idNumber": "130283199307038081",
+      "name": "叶美珍",
+      "currentIncome": "3420.00",
+      "specialYangLao": "273.60",
+      "specialYiLiao": "68.40",
+      "specialShiye": "17.10",
+      "specialGongjijin": "171.00"
+    },
+    {
+      "idNumber": "130425199401156129",
+      "name": "薛明",
+      "currentIncome": "4310.25",
+      "specialYangLao": "344.82",
+      "specialYiLiao": "86.21",
+      "specialShiye": "21.55",
+      "specialGongjijin": "215.51"
+    },
+    {
+      "idNumber": "130121199204041822",
+      "name": "林如海",
+      "currentIncome": "6930.09",
+      "specialYangLao": "554.41",
+      "specialYiLiao": "138.60",
+      "specialShiye": "34.65",
+      "specialGongjijin": "346.50"
+    },
+    {
+      "idNumber": "130582199203030026",
+      "name": "张霆",
+      "currentIncome": "4692.30",
+      "specialYangLao": "375.38",
+      "specialYiLiao": "93.85",
+      "specialShiye": "23.46",
+      "specialGongjijin": "234.62"
+    }
+  ]
+}
